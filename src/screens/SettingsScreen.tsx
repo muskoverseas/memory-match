@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SettingRow } from '../components/SettingRow';
 import { Toggle } from '../components/Toggle';
 import { useGameSettings } from '../hooks/useGameSettings';
+import { useTripProgress } from '../hooks/useTripProgress';
 import { ThemePreference, useTheme } from '../theme/ThemeContext';
 import { radii } from '../theme/radii';
 import { spacing } from '../theme/spacing';
@@ -23,10 +24,33 @@ ${PRIVACY_POLICY_URL}`);
 
 export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>) {
   const { colors, preference, setPreference, reduceMotion, setReduceMotion } = useTheme();
-  const { difficultyConfig, cycleDifficulty, timeLimitSec, cycleTimeLimit, resetStatistics } = useGameSettings();
+  const {
+    difficultyConfig,
+    cycleDifficulty,
+    timeLimitSec,
+    cycleTimeLimit,
+    resetStatistics,
+    soundEnabled,
+    setSoundEnabled,
+    musicEnabled,
+    setMusicEnabled,
+  } = useGameSettings();
+
+  const { resetTrip, clearedCount } = useTripProgress();
+
+  const handleResetTrip = () => {
+    Alert.alert(
+      'Reset World Trip',
+      'This clears every stage, star and passport stamp, and the trip starts again from stage 1. Your nickname is kept. Continue?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Reset', style: 'destructive', onPress: resetTrip },
+      ]
+    );
+  };
 
   const handleResetStatistics = () => {
-    Alert.alert('Reset Statistics', 'This clears your best time and moves for every difficulty. Continue?', [
+    Alert.alert('Reset Statistics', 'This clears your Quick Game best time and moves for every difficulty. Continue?', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Reset', style: 'destructive', onPress: resetStatistics },
     ]);
@@ -70,6 +94,16 @@ export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>)
 
         <Section title="Experience">
           <SettingRow
+            label="Sound Effects"
+            icon="volume-medium-outline"
+            right={<Toggle value={soundEnabled} onValueChange={setSoundEnabled} accessibilityLabel="Sound effects" />}
+          />
+          <SettingRow
+            label="Music"
+            icon="musical-notes-outline"
+            right={<Toggle value={musicEnabled} onValueChange={setMusicEnabled} accessibilityLabel="Music" />}
+          />
+          <SettingRow
             label="Reduce Motion"
             icon="accessibility-outline"
             right={<Toggle value={reduceMotion} onValueChange={setReduceMotion} accessibilityLabel="Reduce motion" />}
@@ -85,6 +119,13 @@ export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>)
         </Section>
 
         <Section title="Account">
+          <SettingRow
+            label="Reset World Trip"
+            icon="airplane-outline"
+            value={`${clearedCount} cleared`}
+            onPress={handleResetTrip}
+            danger
+          />
           <SettingRow label="Reset Statistics" icon="trash-outline" onPress={handleResetStatistics} danger />
         </Section>
 

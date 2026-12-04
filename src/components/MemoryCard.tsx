@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect } from 'react';
-import { AccessibilityRole, Image, Pressable, StyleSheet, View } from 'react-native';
+import { ReactNode, useEffect } from 'react';
+import { AccessibilityRole, Image, ImageSourcePropType, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -20,13 +20,17 @@ export interface MemoryCardProps {
   visualState: CardVisualState;
   size: number;
   onPress: () => void;
+  /** World Trip: what to draw on the face-up side, replacing the symbol artwork. */
+  front?: ReactNode;
+  /** World Trip: artwork for the hidden side, replacing the plain navy back. */
+  backImage?: ImageSourcePropType;
 }
 
 const FLIP_ROTATION = 180;
 const MATCH_POP_SCALE = 1.06;
 const SHAKE_OFFSET = 6;
 
-export function MemoryCard({ symbol, visualState, size, onPress }: MemoryCardProps) {
+export function MemoryCard({ symbol, visualState, size, onPress, front, backImage }: MemoryCardProps) {
   const { colors, colorScheme, reduceMotion } = useTheme();
 
   const rotation = useSharedValue(0);
@@ -96,15 +100,27 @@ export function MemoryCard({ symbol, visualState, size, onPress }: MemoryCardPro
         style={styles.pressable}
       >
         <Animated.View
-          style={[styles.face, { backgroundColor: colors.cardBack, borderWidth: 0 }, backAnimatedStyle]}
+          style={[
+            styles.face,
+            { backgroundColor: backImage ? 'transparent' : colors.cardBack, borderWidth: 0 },
+            backAnimatedStyle,
+          ]}
         >
-          <CardBack locked={visualState === 'locked'} />
+          {backImage ? (
+            <Image
+              source={backImage}
+              style={[styles.backImage, visualState === 'locked' && styles.backContentLocked]}
+              resizeMode="stretch"
+            />
+          ) : (
+            <CardBack locked={visualState === 'locked'} />
+          )}
         </Animated.View>
 
         <Animated.View
           style={[styles.face, { backgroundColor: colors.card, borderColor, borderWidth }, frontAnimatedStyle]}
         >
-          <Image source={SYMBOL_IMAGES[symbol]} style={styles.symbolImage} resizeMode="contain" />
+          {front ?? <Image source={SYMBOL_IMAGES[symbol]} style={styles.symbolImage} resizeMode="contain" />}
         </Animated.View>
       </Pressable>
     </Animated.View>
@@ -148,6 +164,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
     backfaceVisibility: 'hidden',
   },
   backContent: {
@@ -156,6 +173,12 @@ const styles = StyleSheet.create({
   },
   backContentLocked: {
     opacity: 0.5,
+  },
+  // The card-back artwork has a small transparent margin around the tile, so it
+  // is drawn slightly larger than the card to bring the tile out to the edges.
+  backImage: {
+    width: '112%',
+    height: '109%',
   },
   lockGlyph: {
     position: 'absolute',

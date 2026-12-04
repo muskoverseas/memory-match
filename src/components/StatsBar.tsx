@@ -29,13 +29,18 @@ export function StatsBar({ items }: StatsBarProps) {
         { backgroundColor: colors.surface, borderColor: colors.border, ...getShadow('s1', colorScheme, colors) },
       ]}
     >
-      {items.map((item) => (
-        <View key={item.label} style={styles.item}>
+      {items.map((item, index) => (
+        <View key={item.label} style={[styles.item, index > 0 && { borderLeftWidth: 1, borderLeftColor: colors.border }]}>
           <View style={styles.labelRow}>
             <Ionicons name={item.icon} size={13} color={item.iconColor} />
-            <Text style={[styles.label, { color: colors.textSecondary }]}>{item.label}</Text>
+            <Text style={[styles.label, { color: colors.textSecondary }]} numberOfLines={1}>
+              {item.label}
+            </Text>
           </View>
-          <Text style={[styles.value, { color: item.valueColor ?? colors.textPrimary }]}>{item.value}</Text>
+          {/* The pill is a light tint of the value's own colour (theme colours are #RRGGBB). */}
+          <View style={[styles.pill, { backgroundColor: item.valueColor ? `${item.valueColor}22` : colors.background }]}>
+            <Text style={[styles.value, { color: item.valueColor ?? colors.textPrimary }]}>{item.value}</Text>
+          </View>
         </View>
       ))}
     </View>
@@ -45,15 +50,22 @@ export function StatsBar({ items }: StatsBarProps) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    borderRadius: radii.lg,
+    borderRadius: radii.xl,
     borderWidth: 1,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.xs,
   },
   item: {
-    alignItems: 'flex-start',
+    flex: 1,
+    alignItems: 'center',
     gap: spacing.xs,
+    paddingHorizontal: spacing.sm,
+  },
+  pill: {
+    alignSelf: 'stretch',
+    alignItems: 'center',
+    borderRadius: radii.round,
+    paddingVertical: 2,
   },
   labelRow: {
     flexDirection: 'row',

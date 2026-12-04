@@ -12,14 +12,17 @@ import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { GameSettingsProvider } from './src/hooks/useGameSettings';
+import { TripProgressProvider, useTripProgress } from './src/hooks/useTripProgress';
 import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
 
-// Keep the native splash screen up until fonts and saved theme settings are loaded,
+// Keep the native splash screen up until fonts, saved theme settings and saved trip progress are loaded,
 // so players never see a blank screen or a flash of the wrong theme.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function AppContent() {
-  const { colorScheme, ready } = useTheme();
+  const { colorScheme, ready: themeReady } = useTheme();
+  const { ready: progressReady } = useTripProgress();
+  const ready = themeReady && progressReady;
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => {});
@@ -51,7 +54,9 @@ export default function App() {
     <SafeAreaProvider>
       <ThemeProvider>
         <GameSettingsProvider>
-          <AppContent />
+          <TripProgressProvider>
+            <AppContent />
+          </TripProgressProvider>
         </GameSettingsProvider>
       </ThemeProvider>
     </SafeAreaProvider>

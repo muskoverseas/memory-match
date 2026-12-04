@@ -21,6 +21,11 @@ export type RootStackParamList = {
     timeLimitSec: number;
   };
   Settings: undefined;
+  /** World Trip name entry. `editing` is set when the player came to change an existing name. */
+  Welcome: { editing?: boolean } | undefined;
+  TripMap: undefined;
+  Stage: { stageNumber: number };
+  Passport: undefined;
 };
 
 export type RootStackScreenProps<RouteName extends keyof RootStackParamList> = NativeStackScreenProps<
