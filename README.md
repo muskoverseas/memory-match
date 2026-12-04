@@ -1,6 +1,9 @@
 # Memory Match
 
-A polished, casual memory-matching card game built with React Native and Expo, as a take-home engineering exercise. Find every pair before the clock — or the optional time limit — runs out.
+A casual memory-matching card game for Android by Musk Overseas, built with React Native and Expo. Turn over two cards, remember where they were, and find every pair.
+
+- **Google Play:** https://play.google.com/store/apps/details?id=com.muskoverseas.memorymatch (version 1.0.0)
+- **Privacy policy:** [docs/privacy-policy.html](docs/privacy-policy.html)
 
 <p align="center">
   <img src="assets/device-screenshots/home.png" width="200" alt="Home screen" />
@@ -8,163 +11,137 @@ A polished, casual memory-matching card game built with React Native and Expo, a
   <img src="assets/device-screenshots/win.png" width="200" alt="Win screen" />
 </p>
 
-## Overview
+*Screenshots are from version 1.0.0. The World Trip update below is built but not yet released.*
 
-Memory Match is a 4×N tile-matching game: tap two cards, and if their symbols match they stay face up; if not, they flip back down. Match every pair to win. The project was built in deliberately incremental phases — pure game logic first (fully unit-tested, with zero UI or React Native dependency), then a hook layer wiring that logic into React state and timing, then the UI, then a visual-fidelity pass against a supplied design reference. That phase history is why the architecture keeps game rules, state management, and presentation in three cleanly separated layers rather than one another.
+## Game modes
 
-## Features
+### World Trip (next update)
 
-- 4×4 "Medium" board by default, with **Easy** (4×3, 6 pairs) and **Hard** (4×6, 12 pairs) difficulty presets, switchable from the Home/Settings screens or live from the in-game header
-- Optional **time limit** (Off / 60s / 90s / 120s / 180s) — run out of time before finding every pair and the game ends in a dedicated Time Up screen instead of a win
-- Real 3D card-flip animation (Reanimated), match "pop," and mismatch "shake," all with a working **Reduce Motion** setting that swaps transform-based animation for a near-instant, opacity-only transition
-- Move counter, live timer (counts down when a time limit is set, up otherwise), and pairs-found tracker
-- Best-time and fewest-moves records per difficulty, saved on the device (along with settings and theme) and flagged with "NEW BEST" badges on the Win screen
-- Light / Dark / Auto (follows the OS) theming, built on a small design-token system (colors, typography, spacing, radii, shadows)
-- Fully responsive board and layout — card size is computed from the device's actual available width at runtime, not hard-coded per device
+A 60-stage journey of flag matching through five parts of the world: Asia, Europe, The Americas, Africa, and Australia & Oceania. Each region has 12 stages, and each stage features one country.
+
+- **Stars:** every cleared stage earns 1 to 3 stars, based on how few turns it took (180 in total).
+- **Passport:** the first clear of a stage adds that country's stamp to the passport (60 in total).
+- **Fun facts:** each clear shows a one-line fact about the country, with a picture.
+- **Level map:** a scrolling map with a mascot that hops to the next stage, and a landmark per region that turns from grey to colour when the region is finished.
+- **Nickname:** asked once before the first trip, and saved only on the device.
+- **Progress is saved** on the device between sessions.
+
+Every region repeats the same ladder of stage types:
+
+| Place | Type | Pairs | Rule |
+|---|---|---|---|
+| 1, 2, 4, 6, 10, 12 | Match the flags | 3, 4, 6, 8, 10, 12 | Find every pair |
+| 3, 8 | Look first, then match | 6, 8 | All cards show for a few seconds first |
+| 5, 9 | Match flag to name | 6, 8 | One card is a flag, its pair is the country's name |
+| 7 | Limited turns | 8 | 24 turns at most |
+| 11 | Beat the clock | 10 | 90 seconds |
+
+### Quick Game
+
+The original mode: a single board of shape cards.
+
+| Difficulty | Grid | Pairs |
+|---|---|---|
+| Easy | 4 × 3 | 6 |
+| Medium (default) | 4 × 4 | 8 |
+| Hard | 4 × 6 | 12 |
+
+- Optional time limit (Off / 60s / 90s / 120s / 180s).
+- Best time and fewest moves are kept per difficulty.
+
+## Other features
+
+- **Sound effects and music:** separate switches in Settings. Effects are on by default; music is off by default and pauses when the app leaves the screen.
+- **Reduce Motion:** stops the continuous motion (rocking globe, pulsing stage, bobbing mascot) and swaps card flips for a quick fade.
+- **Themes:** Light, Dark or Auto (follows the phone).
+- **Reset options:** World Trip progress and Quick Game records can be cleared separately in Settings.
+- **Offline and private:** no account, no backend, no analytics, no ads, no in-app purchases. The app requests no permissions; the microphone permission that the audio library would add is blocked in `app.json`.
 
 ## Tech stack
 
-| Layer | Choice | Why |
-|---|---|---|
-| Framework | Expo (managed) + React Native 0.86, React 19 | No native build tooling required for day-to-day development; `eas build` can still produce a real installable APK/AAB when needed |
-| Language | TypeScript (strict) | Game logic and UI both benefit from typed state, especially around the game's discriminated `CardState`/`GameStatus` unions |
-| Navigation | `@react-navigation/native-stack` | Standard, minimal native-stack navigator for 5 screens — no file-based routing convention needed for a project this size |
-| Animation | `react-native-reanimated` | UI-thread-driven flip/pop/shake animation |
-| Icons | `@expo/vector-icons` (Ionicons) | Consistent outline icon set for chrome (back/settings/sound/lock/etc.), already bundled with Expo — no extra native linking |
-| Font | `@expo-google-fonts/poppins` | The supplied design reference specifies Poppins by name |
-| Testing | Jest (`jest-expo` preset) + `@testing-library/react-native` | Unit tests for game logic/hooks, no snapshot/UI regression suite |
-| State | Plain React state/`useReducer` + two small Context providers | No Redux/Zustand — the app has no state complex enough to justify one (see Architecture) |
+| Layer | Choice |
+|---|---|
+| Framework | Expo SDK 57 (managed), React Native 0.86, React 19 |
+| Language | TypeScript (strict) |
+| Navigation | `@react-navigation/native-stack` |
+| Animation | `react-native-reanimated` 4 |
+| Audio | `expo-audio` |
+| Storage | `@react-native-async-storage/async-storage` |
+| Icons and font | `@expo/vector-icons` (Ionicons), Poppins |
+| Testing | Jest (`jest-expo`) and `@testing-library/react-native` |
+| State | React state and Context providers; no Redux or Zustand |
 
-No backend, no analytics, no ads, no in-app purchases, no persistence layer (see **Known Limitations**).
-
-## Architecture
+## Project layout
 
 ```
 src/
-  game/        Pure game rules — zero React/React Native imports
-    types.ts     Card, CardState, GameState, GameStatus
-    deck.ts      generateDeck(pairCount): shuffles a deck; SYMBOLS is the single
-                 place mapping a card's identity to what it displays
-    match.ts     createGame, selectCard, resolveMismatch, restartGame — the
-                 entire rules engine as pure functions on GameState
+  game/         Pure rules, no React imports
+    deck.ts, match.ts   Deck shuffling and the matching rules engine
+    countries.ts        The 5 regions, 60 countries and their fun facts
+    stages.ts           The 60 stages, stage types and the star rule
   hooks/
-    useGame.ts        Wraps game/ in React state; owns the mismatch-flip timer,
-                       the difficulty-change reshuffle, and the optional
-                       time-limit countdown — none of which game/ knows about
-    useGameSettings.tsx  Context for difficulty, time limit, and session best-
-                          results (React state only — see Known Limitations)
-    useTimer.ts       A generic elapsed-seconds stopwatch, no game knowledge
-  theme/        Design tokens: colors (light/dark), typography (Poppins scale),
-                spacing, radii, shadows, animation durations, ThemeContext
-                (light/dark/auto), and gameAssets.ts (the one place that maps
-                a card's symbol id to its artwork file)
-  components/   Presentational building blocks (AppButton, MemoryCard, GameBoard,
-                StatsBar, GameHeader, ResultScreen, SettingRow, Toggle) plus
-                illustrations/Mascot.tsx
-  screens/      HomeScreen, GameScreen, WinScreen, TimeUpScreen, SettingsScreen
-  navigation/   RootNavigator.tsx — typed 5-route native-stack
-  types/        Shared navigation param types
-  utils/        formatTime, numberToWords (both pure, presentation-only)
-  services/     Reserved for a future persistence layer (currently empty)
+    useGame.ts          Quick Game state, mismatch timer, time limit
+    useStageGame.ts     World Trip stage state (peek, turn limit, clock)
+    useTripProgress.tsx Saved nickname, stars and stamps
+    useGameSettings.tsx Saved difficulty, time limit, sound, music, bests
+    useBoardSounds.ts   Plays flip, match, mismatch and tick sounds
+    useTimer.ts         A generic stopwatch
+  services/
+    storage.ts          Saved values on the device
+    sound.ts            Sound effects and looping music
+  theme/        Design tokens, light/dark colours, and the two files that
+                map ids to artwork (gameAssets.ts, tripAssets.ts)
+  components/   Cards, board, header, stats bar, stars, fact card, flags
+  screens/      Home, Welcome, TripMap, Stage, Passport, Game, Win,
+                TimeUp, Settings
+  navigation/   RootNavigator.tsx
+assets/game/    Artwork, flags, fact pictures and sounds
+scripts/        Python helpers that cut supplied art sheets into game files
+docs/           Privacy policy, QA test cases, licence records
+store/          Play Store listing text and graphics
 ```
 
-**Why no Redux/Zustand:** the entire game state lives in one `useGame()` call inside `GameScreen`; nothing about it is shared across disconnected components or needs time-travel debugging. `useGameSettings` and `ThemeContext` use plain Context + `useState` for the same reason — each holds a handful of primitive values with no complex derived state.
+The rules in `src/game/` have no dependency on React, so they are tested as plain functions. Hooks own timers and React state; screens and components only present.
 
-**Why the pure/hook/UI split matters in practice:** `src/game/` has no dependency on React at all, so `deck.ts` and `match.ts` are tested by calling plain functions and asserting on plain objects — no rendering, no mocking. `useGame.ts` is the only place that knows about timers, animation-adjacent delays, or React state; `match.ts` and `deck.ts` were never modified after Phase 2 despite five subsequent phases of hook, UI, and visual-fidelity work on top of them.
-
-## Game rules
-
-- The board is dealt as `pairCount` matching pairs, shuffled (Fisher–Yates); every card starts hidden.
-- Tapping a hidden card flips it face up.
-- When two cards are face up: if their symbols match, both become permanently `matched` (green border); if not, both stay face up briefly (red border, subtle shake), then flip back to hidden after ~700ms.
-- While two cards are face up and unresolved, every other card is locked (visibly dimmed with a lock glyph) — a third tap does nothing until the pair resolves.
-- **Moves** increments once per completed pair-comparison (not per individual tap).
-- **Win:** every pair is matched. Shows time, moves, and accuracy (`matchedPairs / moves`, rounded).
-- **Time Up:** if a time limit is configured and it elapses before the board is fully matched, the game ends immediately — no further taps are accepted — and shows pairs completed, moves, and the configured limit.
-- **Restart** deals an entirely fresh shuffled board with the same difficulty/time-limit settings; moves, matched pairs, and the timer all reset.
-
-## Difficulty levels
-
-| Difficulty | Grid | Pairs | Cards |
-|---|---|---|---|
-| Easy | 4 × 3 | 6 | 12 |
-| Medium (default) | 4 × 4 | 8 | 16 |
-| Hard | 4 × 6 | 12 | 24 |
-
-All three share the same 4-column layout, so only row count (and therefore pair count) changes — the responsive column-width math in `GameBoard` doesn't need to branch per difficulty.
-
-## Asset / design implementation
-
-The visual design was built against a supplied reference (`assets/design-reference/`) in several passes: an initial token-based implementation, then a full swap to the actual generated artwork once it was supplied (`assets/game/`), then two rounds of device-screenshot-driven layout correction (`assets/device-screenshots/`).
-
-- **Card symbols** (`assets/game/symbols/*.png`) are mapped 1:1 to the 12 internal symbol IDs in `src/theme/gameAssets.ts` — `deck.ts`'s own symbol values were never changed to make this work; only how they're *rendered* changed.
-- **Mascot illustrations** (`assets/game/mascots/*.png` — brain/trophy/hourglass) render through `components/illustrations/Mascot.tsx`, which exposes a stable `variant`/`size` API so the artwork can be swapped again later without touching any screen.
-- **Decorative assets** (`assets/game/decoration/*.png`) are used selectively — background blobs on Home, a confetti burst on Win — where they visibly correspond to the reference; a few supplied decoration files (clouds, plants, sparkles) aren't currently placed anywhere, since the mascot artwork already bakes in equivalent decoration (see Known Limitations).
-- **Typography, color, spacing, radii, and shadow tokens** in `src/theme/` were derived directly from the reference's design-system sheet.
-
-## Testing
-
-Unit tests cover the two layers that are pure/hook logic — no component or screen tests exist (see Known Limitations).
-
-```
-src/game/deck.test.ts    7 tests  — deck size, pair counts, symbol duplication,
-                                    unique ids, shuffle determinism, mutation-
-                                    free generation, out-of-symbols guard
-src/game/match.test.ts  12 tests  — flip/match/mismatch/win/restart transitions,
-                                    every documented no-op case (already
-                                    matched, same card twice, third tap while
-                                    locked, unknown id, post-win input)
-src/hooks/useTimer.test.ts  5 tests — start/stop/reset/unmount-cleanup
-src/hooks/useGame.test.ts  15 tests — match continuation after a match, mismatch
-                                      timing via fake timers, time-limit end
-                                      state, restart mid-mismatch race, and
-                                      difficulty (pairCount) changes mid-session
-```
-
-Run everything:
-
-```bash
-npm test
-```
-
-39 tests, 4 suites, all passing as of this audit.
-
-**Manual testing** was done by installing and playing the app on a real Android device across every phase (see the commit history / phase reports for the checklist used); there is no automated end-to-end or component-rendering test suite.
-
-## Run instructions
+## Run
 
 ```bash
 npm install
-npm start        # or: npx expo start
+npm start
 ```
 
-Scan the QR code with **Expo Go** on your own Android or iOS device, or press `a`/`i` in the terminal for an emulator/simulator. Every dependency in this project is Expo-Go-compatible — no custom development client is required.
+Scan the QR code with Expo Go on a phone, or press `a` for an Android emulator.
 
-Type-check and lint-equivalent check:
+Type check and tests:
 
 ```bash
 npx tsc --noEmit
+npm test
 ```
 
-## Build instructions
+There are 45 tests in 6 suites, covering the rules, hooks, storage and the Settings screen.
 
-This is a managed Expo project — production builds go through EAS Build rather than a local Android Studio/Xcode setup (useful if you're not on a Mac, or don't want to install the native toolchains just to produce an installable build):
+Manual test cases for a tester are in [docs/qa-test-cases.md](docs/qa-test-cases.md).
+
+## Build
+
+Production builds go through EAS Build (profiles are in `eas.json`):
 
 ```bash
 npm install -g eas-cli
 eas login
-eas build --platform android --profile preview   # installable APK, no Play Store needed
-eas build --platform android --profile production # AAB, for Play Store submission
-eas build --platform ios --profile preview         # requires an Apple Developer account
+eas build --platform android --profile preview      # installable APK
+eas build --platform android --profile production   # AAB for Google Play
 ```
 
-(An `eas.json` build-profile file is not yet included in this repo — add one with `eas build:configure` before running the above.)
+The sound effects are Ogg Vorbis files, which Android plays and iOS does not. They would need converting before an iOS release.
 
-## Screenshots
+## Asset credits and licences
 
-| Home | Gameplay | Win | Time Up | Settings |
-|---|---|---|---|---|
-| ![Home](assets/device-screenshots/home.png) | ![Gameplay](assets/device-screenshots/game-playing.png) | ![Win](assets/device-screenshots/win.png) | ![Time Up](assets/device-screenshots/game-up.jpg) | ![Settings](assets/device-screenshots/setting.jpg) |
+| Asset | Source | Licence | Details |
+|---|---|---|---|
+| Flags | Flagpedia (flagcdn.com) | Public domain | [assets/game/flags/SOURCE.md](assets/game/flags/SOURCE.md) |
+| Sound effects | Kenney (kenney.nl) | CC0 | [assets/game/sounds/SOURCE.md](assets/game/sounds/SOURCE.md) |
+| Music | "Play Time - Fun Upbeat Gaming Birthday Music" by FASSounds, from Pixabay | Pixabay Content License | [assets/game/sounds/SOURCE.md](assets/game/sounds/SOURCE.md), certificate in [docs/licences](docs/licences) |
 
-All captured on a real Android device. The visual design target these were built against is in `assets/design-reference/`.
-
+The code is under the MIT licence; see [LICENSE](LICENSE).
