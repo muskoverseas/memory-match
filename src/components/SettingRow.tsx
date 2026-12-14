@@ -59,13 +59,18 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     minHeight: 52,
     paddingVertical: spacing.sm,
+    // Keeps the label and its value apart when together they fill the row.
+    gap: spacing.md,
   },
+  // The label gives way, wrapping onto a second line, so the value is never cut off.
   labelGroup: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
   },
   label: {
+    flexShrink: 1,
     fontSize: typography.body.fontSize,
     fontFamily: typography.body.fontFamily,
   },

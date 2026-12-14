@@ -1,4 +1,7 @@
-# Memory Match: World Trip update — QA test cases
+# Musk Memory: World Trip update (1.1.0) — QA test cases
+
+The app was called Memory Match in version 1.0.0. From this build its name is
+Musk Memory.
 
 Test on a real Android phone with a fresh install of the new build. Sound and
 the reset pop-ups cannot be checked in a web browser.
@@ -121,7 +124,7 @@ version, the stage number and a screenshot.
 | 8.3 | Tap Reset World Trip | A confirm pop-up appears. Cancel: nothing changes. Confirm: stars and stamps go to 0, only stage 1 is open, the nickname is kept. |
 | 8.4 | Tap Reset Statistics | Confirm pop-up mentions Quick Game. Confirm: Quick Game bests are cleared; World Trip progress is untouched. |
 | 8.5 | Tap Privacy Policy | Opens the policy page in the browser. |
-| 8.6 | Look at the "Difficulty / Grid Size" row | Known issue: the label and its value sit with no gap between them. Report how it looks on your phone. |
+| 8.6 | Look at the "Difficulty / Grid Size" row, on a small phone and with the phone's font size at Largest | There is a clear gap between the label and its value. If they do not fit on one line the label wraps to a second line; the value is not cut off. |
 
 ## 9. Quick Game (must still work as in 1.0.0)
 
@@ -143,3 +146,5 @@ version, the stage number and a screenshot.
 | 10.5 | Play 15 stages in a row without closing | No slowdown, no crash, sounds keep working. |
 | 10.6 | Check app permissions in phone settings | The app asks for no microphone or other permission. |
 | 10.7 | Turn on aeroplane mode and play | Everything works offline. |
+| 10.8 | Look at the app on the phone's home screen, app list and recent-apps view | The name is "Musk Memory" and the icon is the mascot with the explorer hat in front of a globe, not cut off in any icon shape. |
+| 10.9 | Install this build over version 1.0.0 and look at the home screen | The old "Memory Match" entry is replaced by "Musk Memory"; there is only one entry for the game. |
