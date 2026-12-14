@@ -1,8 +1,10 @@
-# Memory Match
+# Musk Memory
 
 A casual memory-matching card game for Android by Musk Overseas, built with React Native and Expo. Turn over two cards, remember where they were, and find every pair.
 
-- **Google Play:** https://play.google.com/store/apps/details?id=com.muskoverseas.memorymatch (version 1.0.0)
+The game was released as **Memory Match** (version 1.0.0) and is renamed **Musk Memory** from version 1.1.0, the World Trip update. The Android package name, `com.muskoverseas.memorymatch`, the saved-data keys (`memoryMatch.*`) and the privacy policy address keep the old name on purpose: changing any of them would break updates, saved progress or the link inside the released app.
+
+- **Google Play:** https://play.google.com/store/apps/details?id=com.muskoverseas.memorymatch (version 1.0.0, listed as Memory Match until 1.1.0 is released)
 - **Privacy policy:** [docs/privacy-policy.html](docs/privacy-policy.html)
 
 <p align="center">
@@ -11,7 +13,7 @@ A casual memory-matching card game for Android by Musk Overseas, built with Reac
   <img src="assets/device-screenshots/win.png" width="200" alt="Win screen" />
 </p>
 
-*Screenshots are from version 1.0.0. The World Trip update below is built but not yet released.*
+*Screenshots are from version 1.0.0, under the old name. The World Trip update below is built but not yet released.*
 
 ## Game modes
 

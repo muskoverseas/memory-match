@@ -97,7 +97,7 @@ export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
           style={{ width: heroWidth, height: heroHeight, alignSelf: 'center' }}
           resizeMode="contain"
           accessibilityRole="header"
-          accessibilityLabel="Memory Match, World Trip. Find every pair. A sharper mind is a happier you."
+          accessibilityLabel="Musk Memory, World Trip. Find every pair. A sharper mind is a happier you."
         />
 
         {/* The score tiles sit in the middle of the space between the title and the globe. */}
