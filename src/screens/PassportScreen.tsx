@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppButton } from '../components/AppButton';
 import { FactCard } from '../components/FactCard';
@@ -15,6 +15,7 @@ import { spacing } from '../theme/spacing';
 import { REGION_BADGES, STAMP_SHAPES, TRIP_MASCOTS } from '../theme/tripAssets';
 import { typography } from '../theme/typography';
 import { RootStackScreenProps } from '../types/navigation';
+import { fitFontSize } from '../utils/fitFontSize';
 
 // Passport pages are drawn as cream paper in both themes, like a real booklet.
 const PAPER = '#FFF8E7';
@@ -23,6 +24,7 @@ const INK = '#1C1026';
 const INK_SOFT = '#6B7280';
 
 const STAMPS_PER_ROW = 4;
+const STAMP_NAME_SIZE = 11;
 
 export function PassportScreen({ navigation }: RootStackScreenProps<'Passport'>) {
   const { colors, colorScheme } = useTheme();
@@ -140,6 +142,10 @@ function Stamp({
   onPress: () => void;
 }) {
   const shape = STAMP_SHAPES[shapeIndex % STAMP_SHAPES.length];
+  const { width } = useWindowDimensions();
+  // A stamp is a quarter of the page, which is the screen less the screen's and the page's own padding.
+  const nameWidth = (width - 2 * (spacing.lg + spacing.md)) / STAMPS_PER_ROW - 6;
+  const label = collected ? country.cardName ?? country.name : '???';
 
   return (
     <Pressable
@@ -157,8 +163,17 @@ function Stamp({
           <Text style={styles.stampQuestion}>?</Text>
         )}
       </View>
-      <Text style={[styles.stampName, !collected && styles.stampNameEmpty]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-        {collected ? country.cardName ?? country.name : '???'}
+      <Text
+        style={[
+          styles.stampName,
+          { fontSize: fitFontSize(label, STAMP_NAME_SIZE, nameWidth, 7) },
+          !collected && styles.stampNameEmpty,
+        ]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.7}
+      >
+        {label}
       </Text>
     </Pressable>
   );
@@ -289,7 +304,7 @@ const styles = StyleSheet.create({
   },
   stampName: {
     color: INK,
-    fontSize: 11,
+    fontSize: STAMP_NAME_SIZE,
     fontFamily: typography.heading.fontFamily,
     textAlign: 'center',
     paddingHorizontal: 2,

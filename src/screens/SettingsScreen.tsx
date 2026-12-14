@@ -79,7 +79,7 @@ export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>)
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <Section title="Gameplay">
           <SettingRow
-            label="Difficulty / Grid Size"
+            label="Grid Size"
             icon="grid-outline"
             value={`${difficultyConfig.columns} × ${difficultyConfig.rows} (${difficultyConfig.label})`}
             onPress={cycleDifficulty}

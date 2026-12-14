@@ -66,6 +66,20 @@ export function PlayArea({ children }: PlayAreaProps) {
   );
 }
 
+const HINT_SIDE_MARGIN = SCREEN_PADDING + spacing.sm;
+const HINT_PADDING = spacing.md;
+const HINT_GAP = spacing.sm;
+
+/**
+ * How wide the text in the hint bar may be, given the width of the icon or
+ * flag drawn before it. Used to size the text so it is never cut off.
+ */
+export function useHintTextWidth(leadWidth: number = 18): number {
+  const { width } = useWindowDimensions();
+  // The 2 is the bar's border.
+  return width - 2 * (HINT_SIDE_MARGIN + HINT_PADDING) - 2 - leadWidth - HINT_GAP;
+}
+
 /**
  * The hill with its landmarks along the bottom edge of the screen, edge to
  * edge, with the hint bar (the children) resting on the hill.
@@ -126,16 +140,16 @@ const styles = StyleSheet.create({
   },
   hint: {
     position: 'absolute',
-    left: SCREEN_PADDING + spacing.sm,
-    right: SCREEN_PADDING + spacing.sm,
+    left: HINT_SIDE_MARGIN,
+    right: HINT_SIDE_MARGIN,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: spacing.sm,
+    gap: HINT_GAP,
     minHeight: 38,
     borderRadius: radii.round,
     borderWidth: 1,
     paddingVertical: 6,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: HINT_PADDING,
   },
 });

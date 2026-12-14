@@ -37,7 +37,8 @@ version, the stage number and a screenshot.
 
 | # | Steps | Expected |
 |---|---|---|
-| 1.1 | Install, open the app | Home screen shows. Tiles read "Stars 0 / 180" and "Stamps 0 / 60". The globe rocks gently; the game title stays still. |
+| 1.0 | Open the app and watch the first second | The opening screen shows the explorer mascot (hat, goggles, backpack) on cream, or on dark navy if the phone is in dark mode, with no white box around it. |
+| 1.1 | Install, open the app | Home screen shows. The title reads "MUSK MEMORY" and the clouds at its sides fade out with no straight edge. Tiles read "Stars 0 / 180" and "Stamps 0 / 60". The globe rocks gently; the game title stays still. |
 | 1.2 | Tap World Trip | A welcome screen asks for a nickname before the map. |
 | 1.3 | Try to continue with an empty name | Not allowed. |
 | 1.4 | Type more than 12 characters | Input stops at 12. |
@@ -124,7 +125,8 @@ version, the stage number and a screenshot.
 | 8.3 | Tap Reset World Trip | A confirm pop-up appears. Cancel: nothing changes. Confirm: stars and stamps go to 0, only stage 1 is open, the nickname is kept. |
 | 8.4 | Tap Reset Statistics | Confirm pop-up mentions Quick Game. Confirm: Quick Game bests are cleared; World Trip progress is untouched. |
 | 8.5 | Tap Privacy Policy | Opens the policy page in the browser. |
-| 8.6 | Look at the "Difficulty / Grid Size" row, on a small phone and with the phone's font size at Largest | There is a clear gap between the label and its value. If they do not fit on one line the label wraps to a second line; the value is not cut off. |
+| 8.6 | Look at the "Grid Size" row, on a small phone and with the phone's font size at Largest | The label is on one line at normal font size, with a clear gap before its value. At the largest font size the label may wrap to a second line; the value is not cut off. |
+| 8.7 | Look for cut-off text ("…") on flag cards with long names (South Korea, South Africa, Saudi Arabia, New Zealand), on passport stamps, and in the hint bar under the board | Every name and hint shows in full, in smaller letters where needed. Nothing ends in "…". |
 
 ## 9. Quick Game (must still work as in 1.0.0)
 

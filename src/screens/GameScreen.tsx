@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { GameBoard } from '../components/GameBoard';
 import { GameHeader } from '../components/GameHeader';
-import { SceneFooter, MascotPeek, PlayArea, SCREEN_PADDING, useShowMascot } from '../components/GameScenery';
+import { SceneFooter, MascotPeek, PlayArea, SCREEN_PADDING, useHintTextWidth, useShowMascot } from '../components/GameScenery';
 import { StatsBar } from '../components/StatsBar';
 import { useBoardSounds } from '../hooks/useBoardSounds';
 import { useGame } from '../hooks/useGame';
@@ -14,8 +14,10 @@ import { useTheme } from '../theme/ThemeContext';
 import { spacing } from '../theme/spacing';
 import { typography } from '../theme/typography';
 import { RootStackScreenProps } from '../types/navigation';
+import { fitFontSize } from '../utils/fitFontSize';
 import { formatTime } from '../utils/formatTime';
 
+const HINT_FONT_SIZE = 13;
 const TIPS = ['Focus, you’ve got this.', 'Take your time — accuracy beats speed.', 'Remember what you flip.'];
 
 export function GameScreen({ navigation }: RootStackScreenProps<'Game'>) {
@@ -23,6 +25,7 @@ export function GameScreen({ navigation }: RootStackScreenProps<'Game'>) {
   const { difficulty, difficultyConfig, timeLimitSec, cycleDifficulty, recordResult } = useGameSettings();
   const game = useGame({ pairCount: difficultyConfig.pairCount, timeLimitSec });
   const [tip] = useState(() => TIPS[Math.floor(Math.random() * TIPS.length)]);
+  const tipWidth = useHintTextWidth();
   const hasNavigatedAway = useRef(false);
   const showMascot = useShowMascot(difficultyConfig.rows);
 
@@ -115,7 +118,12 @@ export function GameScreen({ navigation }: RootStackScreenProps<'Game'>) {
 
       <SceneFooter>
         <Ionicons name="bulb-outline" size={18} color={colors.accent} />
-        <Text style={[styles.tipText, { color: colors.textPrimary }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+        <Text
+          style={[styles.tipText, { color: colors.textPrimary, fontSize: fitFontSize(tip, HINT_FONT_SIZE, tipWidth) }]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
+        >
           {tip}
         </Text>
       </SceneFooter>
@@ -132,7 +140,7 @@ const styles = StyleSheet.create({
   },
   tipText: {
     flexShrink: 1,
-    fontSize: 13,
+    fontSize: HINT_FONT_SIZE,
     fontFamily: typography.heading.fontFamily,
     textAlign: 'center',
   },

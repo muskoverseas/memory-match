@@ -6,7 +6,7 @@ import { AppButton } from '../components/AppButton';
 import { FactCard } from '../components/FactCard';
 import { FlagImage } from '../components/FlagImage';
 import { GameBoard } from '../components/GameBoard';
-import { SceneFooter, MascotPeek, PlayArea, SCREEN_PADDING, useShowMascot } from '../components/GameScenery';
+import { SceneFooter, MascotPeek, PlayArea, SCREEN_PADDING, useHintTextWidth, useShowMascot } from '../components/GameScenery';
 import { STAR_POP_DELAY_MS, STAR_POP_GAP_MS, Stars } from '../components/Stars';
 import { StatsBar } from '../components/StatsBar';
 import { getCountry } from '../game/countries';
@@ -24,10 +24,15 @@ import { spacing } from '../theme/spacing';
 import { CARD_BACKS, STAGE_ICONS, TRIP_MASCOTS } from '../theme/tripAssets';
 import { typography } from '../theme/typography';
 import { RootStackScreenProps } from '../types/navigation';
+import { fitFontSize } from '../utils/fitFontSize';
 import { formatTime } from '../utils/formatTime';
 
 /** A short pause so the jingle does not land on top of the last pair's sound. */
 const CLEAR_JINGLE_DELAY_MS = 300;
+/** Text size in the hint bar under the board; long hints are made smaller to fit. */
+const HINT_FONT_SIZE = 13;
+const PEEK_HINT = 'Look closely. They are about to flip!';
+const START_HINT = 'Tap two cards. Remember what you see.';
 
 interface ClearResult {
   stars: number;
@@ -108,6 +113,10 @@ export function StageScreen({ navigation, route }: RootStackScreenProps<'Stage'>
     return Math.max(8, Math.min(16, cardSize * 0.17, fitsWord));
   };
 
+  // "You found …" follows a flag, which is wider than the icon before the other hints.
+  const foundTextWidth = useHintTextWidth(36);
+  const hintTextWidth = useHintTextWidth();
+
   const renderFront = (card: Card, cardSize: number) =>
     card.face === 'name' ? (
       <Text
@@ -134,7 +143,19 @@ export function StageScreen({ navigation, route }: RootStackScreenProps<'Stage'>
         */}
         {(stage.kind !== 'names' || card.state === 'matched') && (
           <Text
-            style={[styles.flagCardName, { color: colors.textPrimary, fontSize: Math.max(9, Math.min(14, cardSize * 0.13)) }]}
+            style={[
+              styles.flagCardName,
+              {
+                color: colors.textPrimary,
+                // Sized so that a long name ("South Korea") still fits the card's width.
+                fontSize: fitFontSize(
+                  getCountry(card.symbol).cardName ?? getCountry(card.symbol).name,
+                  Math.max(9, Math.min(14, cardSize * 0.13)),
+                  cardSize - 12,
+                  7
+                ),
+              },
+            ]}
             numberOfLines={1}
             adjustsFontSizeToFit
             minimumFontScale={0.7}
@@ -218,20 +239,43 @@ export function StageScreen({ navigation, route }: RootStackScreenProps<'Stage'>
         {game.status === 'peeking' ? (
           <>
             <Ionicons name="eye" size={18} color={colors.accent} />
-            <Text style={[styles.infoText, { color: colors.textPrimary }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Look closely. They are about to flip!</Text>
+            <Text
+              style={[styles.infoText, { color: colors.textPrimary, fontSize: fitFontSize(PEEK_HINT, HINT_FONT_SIZE, hintTextWidth) }]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
+            >
+              {PEEK_HINT}
+            </Text>
           </>
         ) : game.lastMatched ? (
           <>
             <FlagImage code={game.lastMatched} maxWidth={36} maxHeight={24} />
-            <Text style={[styles.infoText, { color: colors.textPrimary }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+            <Text
+              style={[
+                styles.infoText,
+                {
+                  color: colors.textPrimary,
+                  fontSize: fitFontSize(`You found ${getCountry(game.lastMatched).name}!`, HINT_FONT_SIZE, foundTextWidth),
+                },
+              ]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
+            >
               You found {getCountry(game.lastMatched).name}!
             </Text>
           </>
         ) : (
           <>
             <Ionicons name="bulb-outline" size={18} color={colors.accent} />
-            <Text style={[styles.infoText, { color: colors.textSecondary }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-              Tap two cards. Remember what you see.
+            <Text
+              style={[styles.infoText, { color: colors.textSecondary, fontSize: fitFontSize(START_HINT, HINT_FONT_SIZE, hintTextWidth) }]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
+            >
+              {START_HINT}
             </Text>
           </>
         )}
@@ -410,7 +454,7 @@ const styles = StyleSheet.create({
   },
   infoText: {
     flexShrink: 1,
-    fontSize: 13,
+    fontSize: HINT_FONT_SIZE,
     fontFamily: typography.heading.fontFamily,
   },
   overlay: {
