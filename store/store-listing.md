@@ -1,54 +1,88 @@
-# Memory Match – Google Play store listing
+# Musk Memory – Google Play store listing
 
-Copy each block into **Play Console → Grow → Store presence → Main store listing**.
+For version 1.1.0, the World Trip update. The game was listed as "Memory Match: Brain Game" for
+version 1.0.0.
+
+Nothing here reaches Google Play by itself. Copy each block into **Play Console → Grow users →
+Store presence → Store listings** (the default listing), save, and send the changes for review from
+**Publishing overview**. Send them together with the 1.1.0 release, so that the store and the
+installed app change name at the same time.
+
+The name under the icon on the phone is separate: it is `name` in `app.json` and changes when
+players install 1.1.0. The package name, `com.muskoverseas.memorymatch`, does not change, so the
+store link, installs, ratings and reviews all carry over.
 
 ## App name (30 max)
 
 ```
-Memory Match: Brain Game
+Musk Memory
 ```
 
 ## Short description (80 max)
 
 ```
-Flip cards, find every pair and train your memory. Calm, colorful and offline.
+Match flags, travel the world and train your memory. Colorful, calm, offline.
 ```
 
 ## Full description (4000 max)
 
 ```
-Memory Match is a bright, friendly card-matching game that gives your brain a quick workout, anytime and anywhere.
+Musk Memory is a bright, friendly card-matching game that takes your memory on a trip around the world.
 
-Flip two cards. If the symbols match, they stay face up. If not, they flip back over, so remember where everything is! Clear the board in as few moves and as little time as you can.
+Flip two cards. If they match, they stay face up. If not, they flip back over, so remember where everything is!
 
-★ HOW TO PLAY
-• Tap a card to flip it, then tap a second card
-• Matching symbols stay face up
-• Find every pair to win
+★ NEW: WORLD TRIP
+• 60 stages across Asia, Europe, the Americas, Africa, and Australia & Oceania
+• Match the flags of 60 countries
+• Earn up to 3 stars on every stage – 180 to collect
+• Fill your passport with a stamp for each country you clear
+• Learn a fun fact about every country, with a picture
+• Follow your mascot along the map and bring each region's landmark to life
 
-★ PICK YOUR CHALLENGE
-• Easy – 6 pairs (4 × 3) for a quick warm-up
-• Medium – 8 pairs (4 × 4) for a steady challenge
-• Hard – 12 pairs (4 × 6) for true memory masters
+★ STAGES WITH A TWIST
+• Look first – see every card for a few seconds, then match from memory
+• Flag to name – pair each flag with its country's name
+• Limited turns – clear the board before your turns run out
+• Beat the clock – find every pair in 90 seconds
 
-★ BEAT THE CLOCK
-Play relaxed with no timer, or set a time limit of 1, 1½, 2 or 3 minutes and race to clear the board before time runs out.
-
-★ TRACK YOUR BEST
-Your best time and fewest moves are shown on the home screen, so there's always a record to beat.
+★ QUICK GAME
+One board of colorful shapes whenever you want a short break.
+• Easy – 6 pairs (4 × 3)
+• Medium – 8 pairs (4 × 4)
+• Hard – 12 pairs (4 × 6)
+• Play relaxed with no timer, or set a limit of 1, 1½, 2 or 3 minutes
+• Your best time and fewest moves are saved for each size
 
 ★ MADE TO FEEL GOOD
-• Cheerful brain mascot and colorful card symbols
-• Smooth card-flip animations
+• Cheerful brain mascot and smooth card-flip animations
+• Sound effects and music, each with its own switch
 • Light, Dark or Auto theme
 • Reduce Motion option for calmer play
 
 ★ PLAY YOUR WAY
 • Play offline – no Wi-Fi needed
-• No account or sign-up
+• No account or sign-up; your progress stays on your phone
 • Ads only between rounds, never during play
 
 Great for a short brain break, a coffee-time puzzle, or keeping your mind sharp. A sharper mind is a happier you. Find every pair!
+
+Musk Memory was previously called Memory Match.
+```
+
+## What's new in 1.1.0 (release notes, 500 max)
+
+Paste into the release itself: **Play Console → Test and release → Production → Create new
+release → Release notes**.
+
+```
+Memory Match is now Musk Memory, with a new look and a new adventure!
+
+• New World Trip mode: 60 flag-matching stages across five parts of the world
+• Earn stars, collect passport stamps and learn a fun fact about every country
+• New stage types: look first, flag to name, limited turns and beat the clock
+• Sound effects and music
+• Quick Game, the original mode, is still here
+• The game now shows ads between rounds, never during play
 ```
 
 ## Other listing fields
@@ -59,10 +93,17 @@ Great for a short brain break, a coffee-time puzzle, or keeping your mind sharp.
 | Tags | Puzzle, Memory, Brain games, Casual, Offline |
 | Contains ads | Yes (Google AdMob; full-screen ads between rounds) |
 | In-app purchases | No |
-| Privacy policy URL | URL where `docs/privacy-policy.html` is hosted |
-| App icon (512×512) | `store/play-icon-512.png` |
-| Feature graphic (1024×500) | `store/feature-graphic-1024x500.png` |
-| Phone screenshots | `assets/device-screenshots/` (at least 2, up to 8) |
+| Privacy policy URL | `https://muskoverseas.github.io/memory-match/privacy-policy.html` (no change; the page shows the new name once this branch is merged) |
+| App icon (512×512) | `store/play-icon-world-trip-512.png` |
+| Feature graphic (1024×500) | `store/feature-graphic-world-trip-titled.png` |
+| Phone screenshots | To be retaken from the 1.1.0 build (at least 2, up to 8). Those in `store/screenshots/` are from 1.0.0 and show the old name. Suggested set: home, World Trip map, a flag stage, the stage-cleared pop-up with its fun fact, passport, Quick Game. |
+
+## Before sending for review
+
+- The title picture on the home screen (`assets/game/home/hero.png`) still reads "MEMORY MATCH".
+  Replace it, then take the screenshots.
+- The build must carry the real AdMob ids, which are added only after AdMob verification. Until
+  then every build shows Google's test ads and must not go to production.
 
 ## Data safety form answers
 

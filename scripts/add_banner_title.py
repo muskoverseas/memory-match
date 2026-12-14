@@ -36,7 +36,7 @@ def main() -> None:
     draw = ImageDraw.Draw(layer)
 
     y = TOP * SCALE
-    for text, colour, start_size in [("Memory Match", WHITE, 66), ("World Trip", YELLOW, 80)]:
+    for text, colour, start_size in [("Musk Memory", WHITE, 66), ("World Trip", YELLOW, 80)]:
         font = fit_font(text, start_size * SCALE)
         x = LEFT * SCALE
         stroke = 5 * SCALE
