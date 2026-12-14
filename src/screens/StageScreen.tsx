@@ -15,6 +15,7 @@ import { Card } from '../game/types';
 import { useBoardSounds } from '../hooks/useBoardSounds';
 import { useStageGame } from '../hooks/useStageGame';
 import { useTripProgress } from '../hooks/useTripProgress';
+import { showInterstitialThen } from '../services/ads';
 import { playSound } from '../services/sound';
 import { useTheme } from '../theme/ThemeContext';
 import { radii } from '../theme/radii';
@@ -87,6 +88,9 @@ export function StageScreen({ navigation, route }: RootStackScreenProps<'Stage'>
     setResult(null);
     game.restart();
   };
+
+  /** Leaving a finished round for the map: every few rounds a full-screen ad comes first. */
+  const leaveToMap = () => showInterstitialThen(() => navigation.popTo('TripMap'));
 
   const nextStage = getStage(stage.number + 1);
   const failed = game.status === 'timeUp' || game.status === 'outOfMoves';
@@ -233,7 +237,7 @@ export function StageScreen({ navigation, route }: RootStackScreenProps<'Stage'>
         )}
       </SceneFooter>
 
-      <Modal visible={result !== null || failed} animationType="fade" transparent onRequestClose={() => navigation.popTo('TripMap')}>
+      <Modal visible={result !== null || failed} animationType="fade" transparent onRequestClose={leaveToMap}>
         <View style={[styles.overlay, { backgroundColor: colors.overlay }]}>
           <View
             style={[
@@ -265,13 +269,13 @@ export function StageScreen({ navigation, route }: RootStackScreenProps<'Stage'>
                     <AppButton
                       label="Next stage"
                       icon="arrow-forward"
-                      onPress={() => navigation.replace('Stage', { stageNumber: nextStage.number })}
+                      onPress={() => showInterstitialThen(() => navigation.replace('Stage', { stageNumber: nextStage.number }))}
                       variant="primary"
                     />
                   )}
                   <View style={styles.resultRow}>
-                    <AppButton label="Map" icon="map-outline" onPress={() => navigation.popTo('TripMap')} variant="secondary" style={styles.half} />
-                    <AppButton label="Again" icon="refresh" onPress={handleRestart} variant="secondary" style={styles.half} />
+                    <AppButton label="Map" icon="map-outline" onPress={leaveToMap} variant="secondary" style={styles.half} />
+                    <AppButton label="Again" icon="refresh" onPress={() => showInterstitialThen(handleRestart)} variant="secondary" style={styles.half} />
                   </View>
                 </>
               ) : (
@@ -283,8 +287,8 @@ export function StageScreen({ navigation, route }: RootStackScreenProps<'Stage'>
                   <Text style={[styles.resultStats, { color: colors.textSecondary }]}>
                     You found {game.matchedPairs} of {game.totalPairs} pairs. Have another go!
                   </Text>
-                  <AppButton label="Try again" icon="refresh" onPress={handleRestart} variant="primary" />
-                  <AppButton label="Back to the map" icon="map-outline" onPress={() => navigation.popTo('TripMap')} variant="secondary" />
+                  <AppButton label="Try again" icon="refresh" onPress={() => showInterstitialThen(handleRestart)} variant="primary" />
+                  <AppButton label="Back to the map" icon="map-outline" onPress={leaveToMap} variant="secondary" />
                 </>
               )}
             </ScrollView>

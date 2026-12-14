@@ -13,6 +13,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { GameSettingsProvider } from './src/hooks/useGameSettings';
 import { TripProgressProvider, useTripProgress } from './src/hooks/useTripProgress';
+import { initAds } from './src/services/ads';
 import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
 
 // Keep the native splash screen up until fonts, saved theme settings and saved trip progress are loaded,
@@ -25,7 +26,10 @@ function AppContent() {
   const ready = themeReady && progressReady;
 
   useEffect(() => {
-    if (ready) SplashScreen.hideAsync().catch(() => {});
+    if (!ready) return;
+    SplashScreen.hideAsync().catch(() => {});
+    // Started once the first screen is up, so a consent form never appears over the splash screen.
+    initAds();
   }, [ready]);
 
   if (!ready) return null;

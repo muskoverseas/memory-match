@@ -55,7 +55,8 @@ The original mode: a single board of shape cards.
 - **Reduce Motion:** stops the continuous motion (rocking globe, pulsing stage, bobbing mascot) and swaps card flips for a quick fade.
 - **Themes:** Light, Dark or Auto (follows the phone).
 - **Reset options:** World Trip progress and Quick Game records can be cleared separately in Settings.
-- **Offline and private:** no account, no backend, no analytics, no ads, no in-app purchases. The app requests no permissions; the microphone permission that the audio library would add is blocked in `app.json`.
+- **Ads (next update, test ads only so far):** a full-screen ad after every third finished round, never during play. Settings are at the top of `src/services/ads.ts`; the AdMob app id is in `app.json`.
+- **No account:** no backend and no in-app purchases. The microphone permission that the audio library would add is blocked in `app.json`.
 
 ## Tech stack
 
@@ -66,6 +67,7 @@ The original mode: a single board of shape cards.
 | Navigation | `@react-navigation/native-stack` |
 | Animation | `react-native-reanimated` 4 |
 | Audio | `expo-audio` |
+| Ads | `react-native-google-mobile-ads` (AdMob) |
 | Storage | `@react-native-async-storage/async-storage` |
 | Icons and font | `@expo/vector-icons` (Ionicons), Poppins |
 | Testing | Jest (`jest-expo`) and `@testing-library/react-native` |
@@ -110,7 +112,13 @@ npm install
 npm start
 ```
 
-Scan the QR code with Expo Go on a phone, or press `a` for an Android emulator.
+The ads library contains native code, so the app no longer opens in Expo Go. Build the development app once, install it on a phone or emulator, and `npm start` then connects to it:
+
+```bash
+eas build --platform android --profile development
+```
+
+The browser preview (`npm run web`) still works; it runs without ads.
 
 Type check and tests:
 

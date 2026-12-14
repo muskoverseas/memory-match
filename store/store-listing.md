@@ -44,10 +44,9 @@ Your best time and fewest moves are shown on the home screen, so there's always 
 • Reduce Motion option for calmer play
 
 ★ PLAY YOUR WAY
-• Works completely offline – no Wi-Fi needed
-• No ads
+• Play offline – no Wi-Fi needed
 • No account or sign-up
-• No personal data collected
+• Ads only between rounds, never during play
 
 Great for a short brain break, a coffee-time puzzle, or keeping your mind sharp. A sharper mind is a happier you. Find every pair!
 ```
@@ -58,7 +57,7 @@ Great for a short brain break, a coffee-time puzzle, or keeping your mind sharp.
 |---|---|
 | App category | Game → Puzzle |
 | Tags | Puzzle, Memory, Brain games, Casual, Offline |
-| Contains ads | No |
+| Contains ads | Yes (Google AdMob; full-screen ads between rounds) |
 | In-app purchases | No |
 | Privacy policy URL | URL where `docs/privacy-policy.html` is hosted |
 | App icon (512×512) | `store/play-icon-512.png` |
@@ -67,6 +66,20 @@ Great for a short brain break, a coffee-time puzzle, or keeping your mind sharp.
 
 ## Data safety form answers
 
-- Does your app collect or share any of the required user data types? → **No**
-- Is all user data encrypted in transit? → Not applicable (no data collected)
-- Do you provide a way for users to request data deletion? → Not applicable (no data collected)
+The game itself collects nothing; these answers cover what the Google AdMob software collects.
+Check them against Google's own "Data disclosure" page for the Google Mobile Ads SDK before submitting.
+
+- Does your app collect or share any of the required user data types? → **Yes**
+- Is all user data encrypted in transit? → **Yes**
+- Do you provide a way for users to request data deletion? → No (we hold no user data ourselves)
+- Data types, each **collected and shared**, not optional, for *Advertising or marketing*, *Analytics* and *Fraud prevention, security and compliance*:
+  - Location → Approximate location (from the IP address)
+  - App activity → App interactions (ad views and taps)
+  - App info and performance → Crash logs, Diagnostics
+  - Device or other IDs → Device or other IDs
+
+## Other Play Console declarations for the ads release
+
+- **Ads:** Yes, the app contains ads.
+- **Advertising ID:** No. The `AD_ID` permission is blocked in `app.json` and every ad request is child-directed.
+- **Target audience and content:** no change. It stays at 13-15, 16-17 and 18 and over, as declared on 25 Nov 2026. Child-directed ads are a precaution, not a requirement, at this audience. Adding an under-13 age group later would bring in Google's Families rules, including a neutral age screen if older age groups stay selected.

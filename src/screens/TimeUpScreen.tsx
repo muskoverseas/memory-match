@@ -1,4 +1,5 @@
 import { ResultScreen } from '../components/ResultScreen';
+import { showInterstitialThen } from '../services/ads';
 import { darkColors } from '../theme/colors';
 import { RootStackScreenProps } from '../types/navigation';
 import { formatTime } from '../utils/formatTime';
@@ -26,9 +27,9 @@ export function TimeUpScreen({ route, navigation }: RootStackScreenProps<'TimeUp
       ]}
       primaryLabel="Try Again"
       primaryIcon="refresh"
-      onPrimary={() => navigation.replace('Game')}
+      onPrimary={() => showInterstitialThen(() => navigation.replace('Game'))}
       secondaryLabel="Back to Home"
-      onSecondary={() => navigation.navigate('Home')}
+      onSecondary={() => showInterstitialThen(() => navigation.navigate('Home'))}
     />
   );
 }
