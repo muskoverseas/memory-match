@@ -96,12 +96,28 @@ Memory Match is now Musk Memory, with a new look and a new adventure!
 | Privacy policy URL | `https://muskoverseas.github.io/memory-match/privacy-policy.html` (no change; the page shows the new name once this branch is merged) |
 | App icon (512×512) | `store/play-icon-world-trip-512.png` |
 | Feature graphic (1024×500) | `store/feature-graphic-world-trip-titled.png` |
-| Phone screenshots | To be retaken from the 1.1.0 build (at least 2, up to 8). Those in `store/screenshots/` are from 1.0.0 and show the old name. Suggested set: home, World Trip map, a flag stage, the stage-cleared pop-up with its fun fact, passport, Quick Game. |
+| Phone screenshots | The eight files in `store/screenshots/`, uploaded in number order (see the list below) |
+
+## Phone screenshots
+
+Taken from the 1.1.0 app on 14 Dec 2026, each a 1080 × 2116 PNG. Upload them in this order; the
+first three are the ones most people see without scrolling.
+
+| # | File | What it shows |
+|---|---|---|
+| 1 | `store/screenshots/1-home.png` | Home screen with the "MUSK MEMORY" title |
+| 2 | `store/screenshots/2-world-trip-map.png` | The Asia map, mascot beside stage 7 |
+| 3 | `store/screenshots/3-flag-stage.png` | Stage 6, matching flags |
+| 4 | `store/screenshots/4-flag-to-name.png` | Stage 5, matching a flag to its name |
+| 5 | `store/screenshots/5-stage-cleared.png` | "Stage cleared!" with 3 stars, a new stamp and a fun fact |
+| 6 | `store/screenshots/6-passport.png` | Passport with 10 of Asia's 12 stamps |
+| 7 | `store/screenshots/7-quick-game.png` | Quick Game, 4 × 4 board |
+| 8 | `store/screenshots/8-settings-dark.png` | Settings in the dark theme |
+
+The version 1.0.0 screenshots they replace are in the git history.
 
 ## Before sending for review
 
-- Take the screenshots from a build that has the "MUSK MEMORY" title picture, and save them as PNG
-  or JPEG; Play does not accept WebP.
 - The build must carry the real AdMob ids, which are added only after AdMob verification. Until
   then every build shows Google's test ads and must not go to production.
 
