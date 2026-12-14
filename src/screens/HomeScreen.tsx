@@ -22,9 +22,12 @@ import { typography } from '../theme/typography';
 import { RootStackScreenProps } from '../types/navigation';
 import { TOTAL_STAGES } from '../game/stages';
 
-// The Home screen is painted artwork on a cream background (cut from the
-// design mock-up by scripts/cut_home_art.py), so like the trip map it keeps
-// the same colours in both themes instead of following dark mode.
+// The Home screen is painted artwork on a cream background, so like the trip
+// map it keeps the same colours in both themes instead of following dark mode.
+// The globe and leaves are cut from the design mock-up by
+// scripts/cut_home_art.py; the title picture is made by
+// scripts/make_brand_art.py, which fades its left and right edges so the
+// clouds do not end in a straight cut where the picture is narrower than the screen.
 const HOME_BACKGROUND = '#FDF1E2';
 const HOME_ART = {
   /** Mascot, title plaque, "World Trip" ribbon and the two tagline lines. */
@@ -33,7 +36,7 @@ const HOME_ART = {
   leaves: require('../../assets/game/home/leaves.png'),
 };
 // Width divided by height of each picture.
-const HERO_RATIO = 877 / 750;
+const HERO_RATIO = 1200 / 1026;
 const GLOBE_RATIO = 1400 / 443;
 const LEAVES_RATIO = 877 / 194;
 /** How far the World Trip button sits over the globe's flat lower edge, hiding it. */

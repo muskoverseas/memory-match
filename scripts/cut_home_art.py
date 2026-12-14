@@ -9,6 +9,10 @@ Two sources:
            top. Its flat bottom edge is hidden in the app behind the World
            Trip button.
 
+Note: the mock-up carries the old title, "Memory Match". The title picture now
+in use (hero.png) is made by scripts/make_brand_art.py; run that again after
+this script, which overwrites hero.png.
+
 Usage: python scripts/cut_home_art.py mockup.webp globe.webp assets/game/home
 """
 import os

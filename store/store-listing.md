@@ -100,8 +100,8 @@ Memory Match is now Musk Memory, with a new look and a new adventure!
 
 ## Before sending for review
 
-- The title picture on the home screen (`assets/game/home/hero.png`) still reads "MEMORY MATCH".
-  Replace it, then take the screenshots.
+- Take the screenshots from a build that has the "MUSK MEMORY" title picture, and save them as PNG
+  or JPEG; Play does not accept WebP.
 - The build must carry the real AdMob ids, which are added only after AdMob verification. Until
   then every build shows Google's test ads and must not go to production.
 
