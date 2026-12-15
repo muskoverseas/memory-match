@@ -12,11 +12,12 @@ import mobileAds, {
 // ---------------------------------------------------------------------------
 
 /**
- * The real interstitial ad unit id from AdMob (looks like "ca-app-pub-…/…").
- * While this is null the app shows Google's test ads, in release builds too.
+ * The real interstitial ad unit id from AdMob ("Between Rounds"). Release
+ * builds use it; development builds always use Google's test ads (see below).
+ * Set it to null to show test ads in release builds too.
  * The AdMob app id is separate: it is "androidAppId" in app.json.
  */
-const LIVE_INTERSTITIAL_UNIT_ID: string | null = null;
+const LIVE_INTERSTITIAL_UNIT_ID: string | null = 'ca-app-pub-3539020392401368/6475898997';
 
 /**
  * When true, every ad is tagged as child-directed, limited to a G rating, and

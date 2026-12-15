@@ -57,7 +57,7 @@ The original mode: a single board of shape cards.
 - **Reduce Motion:** stops the continuous motion (rocking globe, pulsing stage, bobbing mascot) and swaps card flips for a quick fade.
 - **Themes:** Light, Dark or Auto (follows the phone).
 - **Reset options:** World Trip progress and Quick Game records can be cleared separately in Settings.
-- **Ads (next update, test ads only so far):** a full-screen ad after every third finished round, never during play. Settings are at the top of `src/services/ads.ts`; the AdMob app id is in `app.json`.
+- **Ads (next update):** a full-screen ad after every third finished round, never during play. Release builds use the real AdMob ids; development builds always show Google's test ads, so tapping an ad while testing is safe. Settings are at the top of `src/services/ads.ts`; the AdMob app id is in `app.json`.
 - **No account:** no backend and no in-app purchases. The microphone permission that the audio library would add is blocked in `app.json`.
 
 ## Tech stack

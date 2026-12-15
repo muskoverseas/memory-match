@@ -118,8 +118,10 @@ The version 1.0.0 screenshots they replace are in the git history.
 
 ## Before sending for review
 
-- The build must carry the real AdMob ids, which are added only after AdMob verification. Until
-  then every build shows Google's test ads and must not go to production.
+- The real AdMob ids are in the app (app id in `app.json`, interstitial unit in
+  `src/services/ads.ts`). AdMob's app-ads.txt check and app review were still pending on
+  15 Dec 2026; until they pass, AdMob serves few or no ads and the game simply carries on without them.
+- Submit the "contains ads" and data safety answers below with the 1.1.0 release.
 
 ## Data safety form answers
 
