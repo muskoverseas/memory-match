@@ -148,5 +148,8 @@ version, the stage number and a screenshot.
 | 10.5 | Play 15 stages in a row without closing | No slowdown, no crash, sounds keep working. |
 | 10.6 | Check app permissions in phone settings | The app asks for no microphone or other permission. |
 | 10.7 | Turn on aeroplane mode and play | Everything works offline. |
+| 10.10 | On a phone set to three-button navigation (square, circle, triangle), open a World Trip stage and a Quick Game | The hint bar under the board sits above the three buttons and does not touch them. The green hill runs to the bottom edge with no stripes, flat cut or colour change behind the buttons. |
+| 10.11 | On the same phone, and on one set to gesture navigation, look at the top of the Home screen | The cloud at the top left carries on up behind the clock to the top of the screen. It does not end in a straight line under the status bar. |
+| 10.12 | Play any Asia stage (1 to 12) | The face-down cards show three stars, not a paper plane. |
 | 10.8 | Look at the app on the phone's home screen, app list and recent-apps view | The name is "Musk Memory" and the icon is the mascot with the explorer hat in front of a globe, not cut off in any icon shape. |
 | 10.9 | Install this build over version 1.0.0 and look at the home screen | The old "Memory Match" entry is replaced by "Musk Memory"; there is only one entry for the game. |

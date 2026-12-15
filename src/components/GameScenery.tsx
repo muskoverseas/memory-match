@@ -16,12 +16,15 @@ const ART = {
   mascotPeek: require('../../assets/game/scenery/mascot-peek.png'),
 };
 const MASCOT_RATIO = 1200 / 306;
-// The scene file is 1400 wide: 442 rows of picture, then 120 rows of plain
-// hill added underneath so it can reach under a phone's bottom inset.
+// The scene file is 1400 wide: 442 rows of picture, then 400 rows of plain
+// hill added underneath (scripts/cut_game_art.py) so it reaches the bottom
+// edge behind a phone's navigation buttons.
 const SCENE_PICTURE_HEIGHT = 442 / 1400;
-const SCENE_FILE_HEIGHT = 562 / 1400;
+const SCENE_FILE_HEIGHT = 842 / 1400;
 /** The hill's colour along its bottom edge, for insets taller than the added rows. */
-const HILL_GREEN = '#37A402';
+const HILL_GREEN = '#39A602';
+/** The gap between the hint bar and the phone's navigation buttons or gesture line. */
+const HINT_CLEARANCE = 6;
 
 /** The game screens' own left and right padding, which the scene reaches past. */
 export const SCREEN_PADDING = spacing.lg;
@@ -101,7 +104,8 @@ export function SceneFooter({ children }: { children: ReactNode }) {
       <View
         style={[
           styles.hint,
-          { backgroundColor: colors.surface, borderColor: colors.border, bottom: insets.bottom * 0.5 + 5 },
+          // Above the bottom inset, so the bar never sits on the navigation buttons.
+          { backgroundColor: colors.surface, borderColor: colors.border, bottom: insets.bottom + HINT_CLEARANCE },
         ]}
       >
         {children}

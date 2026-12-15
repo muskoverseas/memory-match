@@ -6,6 +6,9 @@ Reads three pictures from store/source-art/ and writes the files the app uses:
         The Home screen title on flat cream. On tall phones the picture is
         narrower than the screen, so its left and right edges fade out;
         otherwise the clouds that touch those edges would end in a straight cut.
+        Also writes assets/game/home/hero-top.png, a thin strip of the
+        picture's top edge. The app stretches it up behind the phone's status
+        bar, so the cloud at the top carries on to the top of the screen.
 
     splash-explorer.webp -> assets/splash-icon.png
         The mascot on white. The white is removed and the soft shadow kept, so
@@ -30,6 +33,7 @@ ASSETS = ROOT / "assets"
 
 HERO_SIZE = (1200, 1026)  # must match HERO_RATIO in src/screens/HomeScreen.tsx
 HERO_FADE = 0.06          # share of the width that fades out at each side
+HERO_TOP_ROWS = 8         # height of the strip that continues the picture's top edge
 ICON_SIZE = 1024
 
 
@@ -45,6 +49,9 @@ def make_hero() -> None:
     alpha = Image.fromarray((np.tile(row, (height, 1)) * 255).astype(np.uint8), "L")
     art.putalpha(alpha)
     save(art, ASSETS / "game" / "home" / "hero.png")
+    # Every row of the strip is the picture's top row, so stretching it taller changes nothing.
+    top_row = art.crop((0, 0, width, 1))
+    save(top_row.resize((width, HERO_TOP_ROWS), Image.NEAREST), ASSETS / "game" / "home" / "hero-top.png")
 
 
 def make_splash() -> None:

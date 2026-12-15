@@ -260,9 +260,12 @@ export const REGION_BADGES = {
   oceania: require('../../assets/game/passport/badge-oceania.png') as ImageSourcePropType,
 };
 
-/** Card backs, one design per region so each part of the trip feels different. */
+/**
+ * Card backs, one design per region so each part of the trip feels different.
+ * back-plane.png is no longer used: a paper plane on a blue tile looked like the Telegram logo.
+ */
 export const CARD_BACKS = {
-  asia: require('../../assets/game/cards/back-plane.png') as ImageSourcePropType,
+  asia: require('../../assets/game/cards/back-stars.png') as ImageSourcePropType,
   europe: require('../../assets/game/cards/back-globe.png') as ImageSourcePropType,
   americas: require('../../assets/game/cards/back-mountains.png') as ImageSourcePropType,
   africa: require('../../assets/game/cards/back-compass.png') as ImageSourcePropType,

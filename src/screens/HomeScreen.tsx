@@ -10,7 +10,7 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppButton } from '../components/AppButton';
 import { useTripProgress } from '../hooks/useTripProgress';
 import { playSound } from '../services/sound';
@@ -32,6 +32,8 @@ const HOME_BACKGROUND = '#FDF1E2';
 const HOME_ART = {
   /** Mascot, title plaque, "World Trip" ribbon and the two tagline lines. */
   hero: require('../../assets/game/home/hero.png'),
+  /** The title picture's top edge, stretched up behind the status bar. */
+  heroTop: require('../../assets/game/home/hero-top.png'),
   globe: require('../../assets/game/home/globe.png'),
   leaves: require('../../assets/game/home/leaves.png'),
 };
@@ -56,6 +58,7 @@ export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
   const { colors, colorScheme, reduceMotion } = useTheme();
   const { name: tripName, totalStars, clearedCount } = useTripProgress();
   const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const [howToPlayVisible, setHowToPlayVisible] = useState(false);
 
   // Swings between 0 and 1 and back, for ever. With Reduce Motion on, the globe stays still.
@@ -93,6 +96,20 @@ export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
         resizeMode="stretch"
         accessibilityIgnoresInvertColors
       />
+
+      {/*
+        The title picture starts below the status bar, and a cloud runs off
+        its top edge. This strip carries the cloud on to the top of the
+        screen; without it the cloud ended in a straight line under the clock.
+      */}
+      {insets.top > 0 && (
+        <Image
+          source={HOME_ART.heroTop}
+          style={[styles.heroTop, { left: (width - heroWidth) / 2, width: heroWidth, height: insets.top + 1 }]}
+          resizeMode="stretch"
+          accessibilityIgnoresInvertColors
+        />
+      )}
 
       <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
         <Image
@@ -271,6 +288,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     bottom: 0,
+  },
+  heroTop: {
+    position: 'absolute',
+    top: 0,
   },
   bestRow: {
     flexDirection: 'row',
