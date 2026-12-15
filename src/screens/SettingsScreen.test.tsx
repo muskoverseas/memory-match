@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GameSettingsProvider } from '../hooks/useGameSettings';
+import { TripProgressProvider } from '../hooks/useTripProgress';
 import { ThemeProvider } from '../theme/ThemeContext';
 import { RootStackScreenProps } from '../types/navigation';
 import { PRIVACY_POLICY_URL, SettingsScreen } from './SettingsScreen';
@@ -21,7 +22,9 @@ describe('SettingsScreen', () => {
       <SafeAreaProvider initialMetrics={{ frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 0, left: 0, right: 0, bottom: 0 } }}>
         <ThemeProvider>
           <GameSettingsProvider>
-            <SettingsScreen {...props} />
+            <TripProgressProvider>
+              <SettingsScreen {...props} />
+            </TripProgressProvider>
           </GameSettingsProvider>
         </ThemeProvider>
       </SafeAreaProvider>

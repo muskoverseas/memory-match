@@ -63,6 +63,14 @@ export function useGame({ pairCount, timeLimitSec = NO_TIME_LIMIT }: UseGameOpti
 
   const { seconds, reset: resetTimer } = useTimer(state.status === 'playing');
 
+  // A fresh board after a difficulty change also starts the clock again.
+  const timedPairCount = useRef(pairCount);
+  useEffect(() => {
+    if (timedPairCount.current === pairCount) return;
+    timedPairCount.current = pairCount;
+    resetTimer();
+  }, [pairCount, resetTimer]);
+
   const timeUp = timeLimitSec > NO_TIME_LIMIT && state.status === 'playing' && seconds >= timeLimitSec;
   const status: UseGameStatus = state.status === 'won' ? 'won' : timeUp ? 'timeUp' : 'playing';
   const isBoardLocked = state.selectedIds.length === 2;

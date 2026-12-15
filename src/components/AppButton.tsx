@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { playSound } from '../services/sound';
 import { useTheme } from '../theme/ThemeContext';
 import { durations, getTransformDuration } from '../theme/animation';
 import { radii } from '../theme/radii';
@@ -68,7 +69,10 @@ export function AppButton({
   return (
     <Animated.View style={[animatedStyle, style]}>
       <Pressable
-        onPress={onPress}
+        onPress={() => {
+          playSound('tap');
+          onPress();
+        }}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         disabled={disabled}

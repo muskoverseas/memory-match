@@ -1,8 +1,10 @@
-# Memory Match
+# Musk Memory
 
 A casual memory-matching card game for Android by Musk Overseas, built with React Native and Expo. Turn over two cards, remember where they were, and find every pair.
 
-- **Google Play:** https://play.google.com/store/apps/details?id=com.muskoverseas.memorymatch (version 1.0.0)
+The game was released as **Memory Match** (version 1.0.0) and is renamed **Musk Memory** from version 1.1.0, the World Trip update. The Android package name, `com.muskoverseas.memorymatch`, the saved-data keys (`memoryMatch.*`) and the privacy policy address keep the old name on purpose: changing any of them would break updates, saved progress or the link inside the released app.
+
+- **Google Play:** https://play.google.com/store/apps/details?id=com.muskoverseas.memorymatch (version 1.0.0, listed as Memory Match until 1.1.0 is released)
 - **Privacy policy:** [docs/privacy-policy.html](docs/privacy-policy.html)
 
 <p align="center">
@@ -11,7 +13,7 @@ A casual memory-matching card game for Android by Musk Overseas, built with Reac
   <img src="assets/device-screenshots/win.png" width="200" alt="Win screen" />
 </p>
 
-*Screenshots are from version 1.0.0. The World Trip update below is built but not yet released.*
+*Screenshots are from version 1.0.0, under the old name. The World Trip update below is built but not yet released.*
 
 ## Game modes
 
@@ -55,7 +57,8 @@ The original mode: a single board of shape cards.
 - **Reduce Motion:** stops the continuous motion (rocking globe, pulsing stage, bobbing mascot) and swaps card flips for a quick fade.
 - **Themes:** Light, Dark or Auto (follows the phone).
 - **Reset options:** World Trip progress and Quick Game records can be cleared separately in Settings.
-- **Offline and private:** no account, no backend, no analytics, no ads, no in-app purchases. The app requests no permissions; the microphone permission that the audio library would add is blocked in `app.json`.
+- **Ads (next update):** a full-screen ad after every third finished round, never during play. Release builds use the real AdMob ids; development builds always show Google's test ads, so tapping an ad while testing is safe. Settings are at the top of `src/services/ads.ts`; the AdMob app id is in `app.json`.
+- **No account:** no backend and no in-app purchases. The microphone permission that the audio library would add is blocked in `app.json`.
 
 ## Tech stack
 
@@ -66,6 +69,7 @@ The original mode: a single board of shape cards.
 | Navigation | `@react-navigation/native-stack` |
 | Animation | `react-native-reanimated` 4 |
 | Audio | `expo-audio` |
+| Ads | `react-native-google-mobile-ads` (AdMob) |
 | Storage | `@react-native-async-storage/async-storage` |
 | Icons and font | `@expo/vector-icons` (Ionicons), Poppins |
 | Testing | Jest (`jest-expo`) and `@testing-library/react-native` |
@@ -110,7 +114,13 @@ npm install
 npm start
 ```
 
-Scan the QR code with Expo Go on a phone, or press `a` for an Android emulator.
+The ads library contains native code, so the app no longer opens in Expo Go. Build the development app once, install it on a phone or emulator, and `npm start` then connects to it:
+
+```bash
+eas build --platform android --profile development
+```
+
+The browser preview (`npm run web`) still works; it runs without ads.
 
 Type check and tests:
 

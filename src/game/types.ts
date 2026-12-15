@@ -4,6 +4,11 @@ export interface Card {
   id: number;
   symbol: string;
   state: CardState;
+  /**
+   * World Trip only: what the card shows when face up. Two cards with the same
+   * `symbol` still match even if one shows the flag and the other the name.
+   */
+  face?: 'flag' | 'name';
 }
 
 export type GameStatus = 'playing' | 'won';

@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { playSound } from '../services/sound';
 import { useTheme } from '../theme/ThemeContext';
 import { radii } from '../theme/radii';
 import { getShadow } from '../theme/shadows';
@@ -30,6 +31,7 @@ export function GameHeader({ difficultyLabel, onBack, onCycleDifficulty, onResta
           pressed && { opacity: 0.7 },
         ]}
       >
+        <Ionicons name="stats-chart" size={14} color={colors.accent} />
         <Text style={[styles.pillLabel, { color: colors.textPrimary }]}>{difficultyLabel}</Text>
         <Ionicons name="chevron-down" size={14} color={colors.textSecondary} />
       </Pressable>
@@ -51,7 +53,10 @@ function IconButton({
   const { colors, colorScheme } = useTheme();
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => {
+        playSound('tap');
+        onPress();
+      }}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       hitSlop={8}

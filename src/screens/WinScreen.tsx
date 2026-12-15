@@ -1,4 +1,5 @@
 import { ResultScreen } from '../components/ResultScreen';
+import { showInterstitialThen } from '../services/ads';
 import { useTheme } from '../theme/ThemeContext';
 import { RootStackScreenProps } from '../types/navigation';
 import { formatTime } from '../utils/formatTime';
@@ -28,9 +29,9 @@ export function WinScreen({ route, navigation }: RootStackScreenProps<'Win'>) {
       ]}
       primaryLabel="Play Again"
       primaryIcon="play"
-      onPrimary={() => navigation.replace('Game')}
+      onPrimary={() => showInterstitialThen(() => navigation.replace('Game'))}
       secondaryLabel="Back to Home"
-      onSecondary={() => navigation.navigate('Home')}
+      onSecondary={() => showInterstitialThen(() => navigation.navigate('Home'))}
     />
   );
 }

@@ -1,4 +1,5 @@
-import { createContext, ReactNode, useCallback, useContext, useMemo } from 'react';
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo } from 'react';
+import { setMusicEnabled as applyMusicEnabled, setSoundEnabled as applySoundEnabled } from '../services/sound';
 import { usePersistentState } from '../services/storage';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
@@ -44,6 +45,12 @@ interface GameSettingsContextValue {
   /** Saves a finished game and reports which personal bests it beat. */
   recordResult: (difficulty: Difficulty, result: BestResult) => NewBests;
   resetStatistics: () => void;
+  /** Whether sound effects play. On by default. */
+  soundEnabled: boolean;
+  setSoundEnabled: (enabled: boolean) => void;
+  /** Whether the background music plays. Off by default. */
+  musicEnabled: boolean;
+  setMusicEnabled: (enabled: boolean) => void;
 }
 
 const GameSettingsContext = createContext<GameSettingsContextValue | null>(null);
@@ -61,10 +68,16 @@ export const STORAGE_KEYS = {
   difficulty: 'memoryMatch.difficulty',
   timeLimit: 'memoryMatch.timeLimitSec',
   bestResults: 'memoryMatch.bestResults',
+  soundEnabled: 'memoryMatch.soundEnabled',
+  musicEnabled: 'memoryMatch.musicEnabled',
 } as const;
 
 function isDifficulty(value: unknown): value is Difficulty {
   return DIFFICULTIES.some((config) => config.id === value);
+}
+
+function isBoolean(value: unknown): value is boolean {
+  return typeof value === 'boolean';
 }
 
 function isTimeLimit(value: unknown): value is number {
@@ -91,6 +104,19 @@ export function GameSettingsProvider({ children }: { children: ReactNode }) {
     EMPTY_BEST_RESULTS,
     isBestResults
   );
+
+  const [soundEnabled, setSoundEnabled] = usePersistentState<boolean>(STORAGE_KEYS.soundEnabled, true, isBoolean);
+
+  // The sound player lives outside React, so it is told whenever the switch changes.
+  useEffect(() => {
+    applySoundEnabled(soundEnabled);
+  }, [soundEnabled]);
+
+  const [musicEnabled, setMusicEnabled] = usePersistentState<boolean>(STORAGE_KEYS.musicEnabled, false, isBoolean);
+
+  useEffect(() => {
+    applyMusicEnabled(musicEnabled);
+  }, [musicEnabled]);
 
   const cycleDifficulty = useCallback(() => {
     setDifficulty((current) => {
@@ -145,8 +171,12 @@ export function GameSettingsProvider({ children }: { children: ReactNode }) {
       bestResults,
       recordResult,
       resetStatistics,
+      soundEnabled,
+      setSoundEnabled,
+      musicEnabled,
+      setMusicEnabled,
     }),
-    [difficulty, cycleDifficulty, timeLimitSec, cycleTimeLimit, bestResults, recordResult, resetStatistics]
+    [difficulty, cycleDifficulty, timeLimitSec, cycleTimeLimit, bestResults, recordResult, resetStatistics, soundEnabled, setSoundEnabled, musicEnabled, setMusicEnabled]
   );
 
   return <GameSettingsContext.Provider value={value}>{children}</GameSettingsContext.Provider>;
